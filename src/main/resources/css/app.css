@@ -1,0 +1,376 @@
+.root {
+  -app-background:#F7F5F2;
+  -app-surface:#FFFFFF;
+  -app-text:#1F2933;
+  -app-muted:#68716E;
+  -app-border:#E3DFD9;
+  -app-accent:#2F6F62;
+  -app-accent-soft:#E6F0EC;
+  -app-danger:#A23F37;
+  -app-danger-soft:#FAEEEB;
+  -mood-1:#EEF3EF;
+  -mood-2:#DEEAE1;
+  -mood-3:#C9DED0;
+  -mood-4:#AFCDBD;
+  -mood-5:#8AB49F;
+  -fx-font-family:"Segoe UI";
+  -fx-font-size:13px;
+  -fx-text-fill:-app-text;
+  -fx-base:-app-surface;
+  -fx-accent:-app-accent;
+  -fx-focus-color:-app-accent;
+  -fx-faint-focus-color:transparent;
+  -fx-background-color:-app-background;
+}
+
+.app-root {
+  -fx-background-color:-app-background;
+}
+
+.label {
+  -fx-text-fill:-app-text;
+}
+
+.page-title {
+  -fx-font-size:22px;
+  -fx-font-weight:600;
+}
+
+.section-title {
+  -fx-font-size:15px;
+  -fx-font-weight:600;
+}
+
+.brand {
+  -fx-font-size:19px;
+  -fx-font-weight:600;
+  -fx-padding:0 0 16 0;
+}
+
+.caption,.muted {
+  -fx-text-fill:-app-muted;
+  -fx-font-size:12px;
+}
+
+.eyebrow {
+  -fx-font-size:11px;
+  -fx-text-fill:-app-muted;
+}
+
+.auth-panel {
+  -fx-padding:32;
+  -fx-background-color:-app-surface;
+  -fx-border-color:-app-border;
+  -fx-border-width:1;
+  -fx-border-radius:6;
+  -fx-background-radius:6;
+}
+
+.page {
+  -fx-padding:24;
+  -fx-spacing:16;
+  -fx-background-color:-app-background;
+}
+
+.sidebar {
+  -fx-background-color:-app-surface;
+  -fx-border-color:transparent -app-border transparent transparent;
+}
+
+.user-name {
+  -fx-padding:0 0 8 0;
+}
+
+.button,.toggle-button {
+  -fx-cursor:hand;
+  -fx-padding:8 16;
+  -fx-background-color:-app-surface;
+  -fx-border-color:-app-border;
+  -fx-border-width:1;
+  -fx-background-radius:4;
+  -fx-border-radius:4;
+  -fx-text-fill:-app-text;
+}
+
+.button:hover,.toggle-button:hover {
+  -fx-background-color:-app-accent-soft;
+}
+
+.button:focused,.toggle-button:focused {
+  -fx-border-color:-app-accent;
+  -fx-border-width:2;
+  -fx-padding:7 15;
+}
+
+.primary {
+  -fx-background-color:-app-accent;
+  -fx-border-color:-app-accent;
+  -fx-text-fill:white;
+}
+
+.primary:hover {
+  -fx-background-color:#25594F;
+  -fx-text-fill:white;
+}
+
+.danger {
+  -fx-text-fill:-app-danger;
+  -fx-border-color:-app-danger;
+}
+
+.danger:hover {
+  -fx-background-color:-app-danger-soft;
+}
+
+.nav-button {
+  -fx-alignment:CENTER_LEFT;
+  -fx-border-color:transparent;
+  -fx-background-color:transparent;
+  -fx-padding:8;
+}
+
+.nav-button:selected {
+  -fx-background-color:-app-accent-soft;
+  -fx-text-fill:-app-accent;
+}
+
+.badge {
+  -fx-background-color:-app-accent-soft;
+  -fx-text-fill:-app-accent;
+  -fx-padding:4 8;
+  -fx-background-radius:4;
+}
+
+.text-field,.password-field,.text-area,.combo-box,.date-picker {
+  -fx-background-color:-app-surface;
+  -fx-border-color:-app-border;
+  -fx-border-width:1;
+  -fx-border-radius:4;
+  -fx-background-radius:4;
+  -fx-min-height:36;
+}
+
+.text-field,.password-field {
+  -fx-padding:8;
+  -fx-prompt-text-fill:-app-muted;
+}
+
+.text-field:focused,.password-field:focused,.text-area:focused,.combo-box:focused,.date-picker:focused {
+  -fx-border-color:-app-accent;
+  -fx-border-width:2;
+}
+
+.text-area .content {
+  -fx-background-color:-app-surface;
+}
+
+.date-picker .text-field,.combo-box .list-cell {
+  -fx-border-width:0;
+  -fx-background-color:transparent;
+}
+
+.date-picker .arrow-button,.combo-box .arrow-button {
+  -fx-background-color:transparent;
+}
+
+.hyperlink {
+  -fx-text-fill:-app-accent;
+  -fx-padding:0;
+}
+
+.hyperlink:focused {
+  -fx-border-color:-app-accent;
+}
+
+.field-error {
+  -fx-text-fill:-app-danger;
+  -fx-font-size:12px;
+}
+
+.error-banner {
+  -fx-background-color:-app-danger-soft;
+  -fx-text-fill:-app-danger;
+  -fx-padding:8 16;
+  -fx-background-radius:4;
+}
+
+.success-banner {
+  -fx-background-color:-app-accent-soft;
+  -fx-text-fill:-app-accent;
+  -fx-padding:8 16;
+}
+
+.section {
+  -fx-background-color:-app-surface;
+  -fx-border-color:-app-border;
+  -fx-border-width:1;
+  -fx-border-radius:4;
+  -fx-background-radius:4;
+  -fx-padding:16;
+  -fx-spacing:8;
+}
+
+.table-view {
+  -fx-background-color:-app-surface;
+  -fx-border-color:-app-border;
+  -fx-border-width:1;
+  -fx-background-insets:0;
+  -fx-padding:0;
+  -fx-fixed-cell-size:44;
+}
+
+.table-view .column-header-background,.table-view .column-header,.table-view .filler {
+  -fx-background-color:#F0EEEA;
+  -fx-border-color:transparent;
+}
+
+.table-view .column-header {
+  -fx-size:40;
+}
+
+.table-view .column-header .label {
+  -fx-text-fill:-app-muted;
+  -fx-font-weight:normal;
+  -fx-alignment:CENTER_LEFT;
+  -fx-padding:0 8;
+}
+
+.table-cell {
+  -fx-border-color:transparent;
+  -fx-padding:8;
+  -fx-alignment:CENTER_LEFT;
+}
+
+.table-row-cell {
+  -fx-background-color:-app-surface;
+  -fx-border-color:transparent transparent #F1EFEB transparent;
+  -fx-border-width:0 0 1 0;
+}
+
+.table-row-cell:odd {
+  -fx-background-color:-app-surface;
+}
+
+.table-row-cell:filled:selected {
+  -fx-background-color:-app-accent-soft;
+}
+
+.table-row-cell:filled:selected .table-cell {
+  -fx-text-fill:-app-text;
+}
+
+.table-view:focused {
+  -fx-border-color:-app-accent;
+}
+
+.table-view .placeholder .label {
+  -fx-text-fill:-app-muted;
+}
+
+.empty-state {
+  -fx-spacing:8;
+  -fx-padding:24;
+  -fx-alignment:CENTER;
+}
+
+.score-1 {
+  -fx-background-color:-mood-1;
+}
+
+.score-2 {
+  -fx-background-color:-mood-2;
+}
+
+.score-3 {
+  -fx-background-color:-mood-3;
+}
+
+.score-4 {
+  -fx-background-color:-mood-4;
+}
+
+.score-5 {
+  -fx-background-color:-mood-5;
+}
+
+.score-label {
+  -fx-padding:4 12;
+  -fx-background-radius:4;
+}
+
+.metric-value {
+  -fx-font-size:26px;
+  -fx-font-weight:600;
+}
+
+.scroll-pane,.scroll-pane > .viewport {
+  -fx-background-color:-app-background;
+}
+
+.separator .line {
+  -fx-border-color:-app-border;
+  -fx-border-width:1 0 0 0;
+}
+
+.progress-indicator {
+  -fx-progress-color:-app-accent;
+}
+
+.chart {
+  -fx-background-color:-app-surface;
+  -fx-padding:16;
+}
+
+.chart-plot-background {
+  -fx-background-color:-app-surface;
+}
+
+.chart-vertical-grid-lines {
+  -fx-stroke:transparent;
+}
+
+.chart-horizontal-grid-lines {
+  -fx-stroke:-app-border;
+}
+
+.default-color0.chart-series-line {
+  -fx-stroke:-app-accent;
+  -fx-stroke-width:2;
+}
+
+.default-color0.chart-line-symbol {
+  -fx-background-color:-app-accent,-app-surface;
+  -fx-padding:4;
+}
+
+.dialog-pane {
+  -fx-background-color:-app-surface;
+}
+
+.check-box .box {
+  -fx-background-color:-app-surface;
+  -fx-border-color:-app-border;
+  -fx-border-radius:2;
+}
+
+.check-box:selected .mark {
+  -fx-background-color:-app-accent;
+}
+
+.check-box:focused .box {
+  -fx-border-color:-app-accent;
+}
+
+.table-row-cell:empty {
+  -fx-border-color: transparent;
+}
+
+.reminder-toast {
+  -fx-background-color: -app-surface;
+  -fx-border-color: -app-accent;
+  -fx-border-width: 1;
+  -fx-border-radius: 4;
+  -fx-background-radius: 4;
+  -fx-padding: 16;
+  -fx-spacing: 8;
+}

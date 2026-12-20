@@ -1,0 +1,2 @@
+Consultez README.md pour la configuration, le lancement et les fonctionnalités finales.
+Consultez VERIFICATION.md pour les contrôles de livraison.

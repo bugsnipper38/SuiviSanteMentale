@@ -1,0 +1,7 @@
+target/
+logs/
+.idea/
+*.iml
+*.zip
+*.local.properties
+src/main/resources/bd.properties

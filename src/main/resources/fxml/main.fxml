@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController" styleClass="app-root">
+  <fx:define>
+    <ToggleGroup fx:id="navigation" />
+  </fx:define>
+  <left>
+    <VBox prefWidth="220" minWidth="220" maxWidth="220" spacing="8" styleClass="sidebar">
+      <padding>
+        <Insets top="24" right="16" bottom="24" left="16" />
+      </padding>
+      <Label text="Suivi de santé mentale" wrapText="true" styleClass="brand" />
+      <Label text="MON COMPTE" styleClass="eyebrow" />
+      <Label fx:id="userName" wrapText="true" styleClass="user-name" />
+      <Separator />
+      <ToggleButton fx:id="moodNav" text="Journal d’humeur" onAction="#showMood" toggleGroup="$navigation" styleClass="nav-button" maxWidth="Infinity" />
+      <ToggleButton fx:id="habitNav" text="Habitudes" onAction="#showHabits" toggleGroup="$navigation" styleClass="nav-button" maxWidth="Infinity" />
+      <ToggleButton fx:id="reminderNav" text="Rappels" onAction="#showReminders" toggleGroup="$navigation" styleClass="nav-button" maxWidth="Infinity" />
+      <HBox alignment="CENTER_LEFT" spacing="8">
+        <ToggleButton fx:id="alertNav" text="Alertes" onAction="#showAlerts" toggleGroup="$navigation" styleClass="nav-button" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+        <Label fx:id="alertBadge" text="0" visible="false" managed="false" styleClass="badge" />
+      </HBox>
+      <ToggleButton fx:id="statsNav" text="Statistiques" onAction="#showStats" toggleGroup="$navigation" styleClass="nav-button" maxWidth="Infinity" />
+      <Region VBox.vgrow="ALWAYS" />
+      <ToggleButton fx:id="profileNav" text="Profil" onAction="#showProfile" toggleGroup="$navigation" styleClass="nav-button" maxWidth="Infinity" />
+      <Button text="Se déconnecter" onAction="#logout" styleClass="secondary" maxWidth="Infinity" />
+    </VBox>
+  </left>
+  <center>
+    <StackPane fx:id="content" />
+  </center>
+  <bottom>
+    <Label fx:id="mainError" visible="false" managed="false" wrapText="true" maxWidth="Infinity" styleClass="error-banner" />
+  </bottom>
+</BorderPane>

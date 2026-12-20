@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.StatsController">
+  <content>
+    <VBox fx:id="page" styleClass="page">
+      <HBox spacing="16" alignment="CENTER_LEFT">
+        <Label text="Statistiques" styleClass="page-title" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button fx:id="exportButton" text="Exporter en CSV" onAction="#exportCsv" disable="true" />
+        <ProgressIndicator fx:id="loading" visible="false" managed="false" prefWidth="24" prefHeight="24" />
+      </HBox>
+      <FlowPane hgap="8" vgap="8" alignment="CENTER_LEFT">
+        <Label text="Du" />
+        <DatePicker fx:id="startDate" prefWidth="144" editable="false" />
+        <Label text="au" />
+        <DatePicker fx:id="endDate" prefWidth="144" editable="false" />
+        <Button text="Actualiser" onAction="#load" />
+      </FlowPane>
+      <Label fx:id="errorLabel" visible="false" managed="false" styleClass="error-banner" wrapText="true" maxWidth="Infinity" />
+      <Label fx:id="successLabel" visible="false" managed="false" styleClass="success-banner" wrapText="true" />
+      <HBox spacing="16">
+        <VBox styleClass="section" HBox.hgrow="ALWAYS" prefWidth="200">
+          <Label text="Moyenne sur 7 jours" styleClass="caption" />
+          <Label fx:id="averageSeven" text="—" styleClass="metric-value" />
+        </VBox>
+        <VBox styleClass="section" HBox.hgrow="ALWAYS" prefWidth="200">
+          <Label text="Moyenne sur 30 jours" styleClass="caption" />
+          <Label fx:id="averageThirty" text="—" styleClass="metric-value" />
+        </VBox>
+        <VBox styleClass="section" HBox.hgrow="ALWAYS" prefWidth="200">
+          <Label text="Tendance de la période" styleClass="caption" />
+          <Label fx:id="trendLabel" text="—" styleClass="section-title" />
+        </VBox>
+      </HBox>
+      <VBox styleClass="section">
+        <Label text="Évolution de l’humeur" styleClass="section-title" />
+        <Label text="Les moyennes portent sur les jours saisis. La courbe relie les entrées disponibles." wrapText="true" styleClass="caption" />
+        <StackPane minHeight="248" prefHeight="280">
+          <LineChart fx:id="moodChart" animated="false" legendVisible="false" createSymbols="true" visible="false" managed="false">
+            <xAxis>
+              <CategoryAxis label="Date" tickLabelRotation="-35" />
+            </xAxis>
+            <yAxis>
+              <NumberAxis label="Score" autoRanging="false" lowerBound="1" upperBound="5" tickUnit="1" minorTickVisible="false" />
+            </yAxis>
+          </LineChart>
+          <VBox fx:id="chartEmpty" styleClass="empty-state">
+            <Label text="Aucune entrée sur cette période." />
+            <Button text="Saisir une humeur" onAction="#openMood" />
+          </VBox>
+        </StackPane>
+      </VBox>
+      <HBox spacing="16">
+        <VBox styleClass="section" HBox.hgrow="ALWAYS" prefWidth="300">
+          <Label text="Meilleure humeur" styleClass="section-title" />
+          <Label fx:id="bestDay" text="—" wrapText="true" />
+        </VBox>
+        <VBox styleClass="section" HBox.hgrow="ALWAYS" prefWidth="300">
+          <Label text="Humeur la plus basse" styleClass="section-title" />
+          <Label fx:id="worstDay" text="—" wrapText="true" />
+        </VBox>
+      </HBox>
+      <Label text="Réalisation des habitudes" styleClass="section-title" />
+      <Label text="Sur la période choisie, les jours sans saisie comptent comme non réalisés." wrapText="true" styleClass="caption" />
+      <TableView fx:id="habitTable" prefHeight="232">
+        <columnResizePolicy>
+          <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+        </columnResizePolicy>
+        <columns>
+          <TableColumn fx:id="habitColumn" text="Habitude" prefWidth="400" />
+          <TableColumn fx:id="rateColumn" text="Taux de réalisation" prefWidth="200" />
+        </columns>
+        <placeholder>
+          <VBox styleClass="empty-state">
+            <Label text="Aucune habitude à afficher." />
+            <Label text="Créez une habitude depuis la page Habitudes." styleClass="caption" wrapText="true" />
+          </VBox>
+        </placeholder>
+      </TableView>
+    </VBox>
+  </content>
+</ScrollPane>

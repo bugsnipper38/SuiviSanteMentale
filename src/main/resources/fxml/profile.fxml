@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ProfileController">
+  <content>
+    <VBox fx:id="page" styleClass="page">
+      <HBox spacing="16" alignment="CENTER_LEFT">
+        <Label text="Profil" styleClass="page-title" />
+        <Region HBox.hgrow="ALWAYS" />
+        <ProgressIndicator fx:id="loading" visible="false" managed="false" prefWidth="24" prefHeight="24" />
+      </HBox>
+      <Label fx:id="errorLabel" visible="false" managed="false" styleClass="error-banner" wrapText="true" maxWidth="Infinity" />
+      <Label fx:id="successLabel" visible="false" managed="false" styleClass="success-banner" wrapText="true" maxWidth="Infinity" />
+      <HBox spacing="16" alignment="TOP_LEFT">
+        <VBox styleClass="section" HBox.hgrow="ALWAYS" prefWidth="320">
+          <Label text="Informations du compte" styleClass="section-title" />
+          <Label text="Nom" />
+          <TextField fx:id="nameField" onAction="#saveProfile" />
+          <Label fx:id="nameError" visible="false" managed="false" styleClass="field-error" wrapText="true" />
+          <Label text="Courriel" />
+          <TextField fx:id="emailField" onAction="#saveProfile" />
+          <Label fx:id="emailError" visible="false" managed="false" styleClass="field-error" wrapText="true" />
+          <Button text="Enregistrer le profil" styleClass="primary" onAction="#saveProfile" defaultButton="true" />
+        </VBox>
+        <VBox styleClass="section" HBox.hgrow="ALWAYS" prefWidth="320">
+          <Label text="Changer le mot de passe" styleClass="section-title" />
+          <Label text="Mot de passe actuel" />
+          <PasswordField fx:id="currentPassword" onAction="#changePassword" />
+          <Label fx:id="currentPasswordError" visible="false" managed="false" styleClass="field-error" wrapText="true" />
+          <Label text="Nouveau mot de passe" />
+          <PasswordField fx:id="newPassword" onAction="#changePassword" />
+          <Label fx:id="newPasswordError" visible="false" managed="false" styleClass="field-error" wrapText="true" />
+          <Label text="8 caractères minimum." styleClass="caption" />
+          <Button text="Modifier le mot de passe" onAction="#changePassword" />
+        </VBox>
+      </HBox>
+      <VBox styleClass="section">
+        <Label text="Supprimer le compte" styleClass="section-title" />
+        <Label text="Cette action supprime définitivement le compte et ses données. Une confirmation vous sera demandée." wrapText="true" styleClass="caption" />
+        <Label text="Mot de passe actuel" />
+        <PasswordField fx:id="deletePassword" maxWidth="320" onAction="#deleteAccount" />
+        <Label fx:id="deletePasswordError" visible="false" managed="false" styleClass="field-error" wrapText="true" />
+        <Button text="Supprimer mon compte" styleClass="danger" onAction="#deleteAccount" />
+      </VBox>
+    </VBox>
+  </content>
+</ScrollPane>

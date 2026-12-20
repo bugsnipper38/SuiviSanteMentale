@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LoginController" styleClass="app-root">
+  <VBox fx:id="form" spacing="16" maxWidth="416" maxHeight="-Infinity" styleClass="auth-panel">
+    <Label text="SUIVI DE SANTÉ MENTALE" styleClass="eyebrow" />
+    <Label text="Connexion" styleClass="page-title" />
+    <VBox spacing="8">
+      <Label text="Courriel" labelFor="${emailField}" />
+      <TextField fx:id="emailField" onAction="#login" />
+      <Label fx:id="emailError" visible="false" managed="false" styleClass="field-error" wrapText="true" />
+    </VBox>
+    <VBox spacing="8">
+      <Label text="Mot de passe" labelFor="${passwordField}" />
+      <PasswordField fx:id="passwordField" onAction="#login" />
+      <Label fx:id="passwordError" visible="false" managed="false" styleClass="field-error" wrapText="true" />
+    </VBox>
+    <Label fx:id="formError" visible="false" managed="false" styleClass="error-banner" wrapText="true" maxWidth="Infinity" />
+    <Button text="Se connecter" onAction="#login" defaultButton="true" maxWidth="Infinity" styleClass="primary" />
+    <ProgressIndicator fx:id="loading" visible="false" managed="false" prefWidth="24" prefHeight="24" />
+    <Separator />
+    <HBox spacing="8" alignment="CENTER_LEFT">
+      <Label text="Pas encore de compte ?" styleClass="muted" />
+      <Hyperlink text="Créer un compte" onAction="#register" />
+    </HBox>
+  </VBox>
+</StackPane>

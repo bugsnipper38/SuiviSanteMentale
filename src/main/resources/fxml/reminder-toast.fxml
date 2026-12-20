@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ToastController" styleClass="root,reminder-toast" prefWidth="320" maxWidth="320">
+  <Label text="Rappel" styleClass="section-title" />
+  <Label fx:id="messageLabel" wrapText="true" maxWidth="288" />
+</VBox>

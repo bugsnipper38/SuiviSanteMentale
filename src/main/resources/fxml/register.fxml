@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.RegisterController" styleClass="app-root">
+  <VBox fx:id="form" spacing="16" maxWidth="416" maxHeight="-Infinity" styleClass="auth-panel">
+    <Label text="SUIVI DE SANTÉ MENTALE" styleClass="eyebrow" />
+    <Label text="Créer un compte" styleClass="page-title" />
+    <VBox spacing="8">
+      <Label text="Nom" labelFor="${nameField}" />
+      <TextField fx:id="nameField" onAction="#createAccount" />
+      <Label fx:id="nameError" visible="false" managed="false" styleClass="field-error" wrapText="true" />
+    </VBox>
+    <VBox spacing="8">
+      <Label text="Courriel" labelFor="${emailField}" />
+      <TextField fx:id="emailField" onAction="#createAccount" />
+      <Label fx:id="emailError" visible="false" managed="false" styleClass="field-error" wrapText="true" />
+    </VBox>
+    <VBox spacing="8">
+      <Label text="Mot de passe" labelFor="${passwordField}" />
+      <PasswordField fx:id="passwordField" onAction="#createAccount" />
+      <Label fx:id="passwordError" visible="false" managed="false" styleClass="field-error" wrapText="true" />
+    </VBox>
+    <Label text="8 caractères minimum." styleClass="caption" />
+    <Label fx:id="formError" visible="false" managed="false" styleClass="error-banner" wrapText="true" maxWidth="Infinity" />
+    <Label fx:id="successLabel" visible="false" managed="false" styleClass="success-banner" wrapText="true" />
+    <Button text="Créer le compte" onAction="#createAccount" defaultButton="true" maxWidth="Infinity" styleClass="primary" />
+    <ProgressIndicator fx:id="loading" visible="false" managed="false" prefWidth="24" prefHeight="24" />
+    <Hyperlink text="Retour à la connexion" onAction="#login" />
+  </VBox>
+</StackPane>

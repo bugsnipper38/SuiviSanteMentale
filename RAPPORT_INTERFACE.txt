@@ -1,0 +1,4 @@
+La documentation de cette version finale figure dans README.md.
+Les contrôles, les résultats et leurs limites figurent dans VERIFICATION.md.
+La liste des fichiers créés, modifiés et renommés figure dans FICHIERS.txt.
+Les tables et colonnes MySQL restent celles de schema_original.sql.

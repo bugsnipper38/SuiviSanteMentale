@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<VBox fx:id="page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AlertController" styleClass="page">
+  <HBox spacing="16" alignment="CENTER_LEFT">
+    <Label text="Alertes" styleClass="page-title" />
+    <Region HBox.hgrow="ALWAYS" />
+    <CheckBox fx:id="unreadOnly" text="Non lues uniquement" selected="true" onAction="#load" />
+    <Button text="Actualiser" onAction="#checkAlerts" />
+    <ProgressIndicator fx:id="loading" visible="false" managed="false" prefWidth="24" prefHeight="24" />
+  </HBox>
+  <Label text="Les alertes automatiques sont vérifiées à l’ouverture de cette page." styleClass="caption" wrapText="true" />
+  <Label fx:id="errorLabel" visible="false" managed="false" styleClass="error-banner" wrapText="true" maxWidth="Infinity" />
+  <Label fx:id="successLabel" visible="false" managed="false" styleClass="success-banner" wrapText="true" />
+  <TableView fx:id="table" VBox.vgrow="ALWAYS" prefHeight="400">
+    <columnResizePolicy>
+      <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+    </columnResizePolicy>
+    <columns>
+      <TableColumn fx:id="dateColumn" text="Date" prefWidth="160" minWidth="152" />
+      <TableColumn fx:id="messageColumn" text="Message" prefWidth="420" />
+      <TableColumn fx:id="statusColumn" text="État" prefWidth="88" minWidth="80" />
+    </columns>
+    <placeholder>
+      <VBox styleClass="empty-state">
+        <Label text="Aucune alerte à afficher." />
+        <Label text="Affichez toutes les alertes pour retrouver celles déjà lues." wrapText="true" styleClass="caption" />
+      </VBox>
+    </placeholder>
+  </TableView>
+  <FlowPane hgap="8" vgap="8">
+    <Button fx:id="readButton" text="Marquer comme lue" onAction="#markRead" styleClass="primary" disable="true" />
+    <Button fx:id="deleteButton" text="Supprimer l’alerte" onAction="#delete" styleClass="danger" disable="true" />
+  </FlowPane>
+</VBox>
